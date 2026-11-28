@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "platform": "auto",
+  "toolkitDir": "/root/.dsh/redteam/toolkit",
+  "nucleiTemplatesDir": "/root/nuclei-templates",
+  "binDirs": ["/root/.dsh/redteam/toolkit/bin"],
+  "tools": {
+    "nmap": "/usr/bin/nmap",
+    "nuclei": "/root/.dsh/redteam/toolkit/bin/nuclei",
+    "masscan": "/usr/bin/masscan",
+    "fscan": "/root/.dsh/redteam/toolkit/bin/fscan",
+    "gogo": "/root/.dsh/redteam/toolkit/bin/gogo",
+    "suo5": "/root/.dsh/redteam/toolkit/bin/suo5",
+    "frpc": "/root/.dsh/redteam/toolkit/bin/frpc",
+    "frps": "/root/.dsh/redteam/toolkit/bin/frps",
+    "chisel": "/root/.dsh/redteam/toolkit/bin/chisel",
+    "ffuf": "/root/.dsh/redteam/toolkit/bin/ffuf",
+    "httpx": "/root/.dsh/redteam/toolkit/bin/httpx",
+    "dnsx": "/root/.dsh/redteam/toolkit/bin/dnsx",
+    "subfinder": "/root/.dsh/redteam/toolkit/bin/subfinder",
+    "ksubdomain": "",
+    "impacket": "/usr/local/bin/impacket-secretsdump"
+  },
+  "env": {
+    "FOFA_KEY": "",
+    "REDTEAM_VPS_HOST": "",
+    "REDTEAM_VPS_KEY": ""
+  },
+  "notes": "arm64 toolkit auto-installed 2026-11-17; apt: nmap masscan hydra sqlmap john hashcat whatweb wafw00f dirsearch; pip: impacket sherlock",
+  "envAdaptSkip": false,
+  "envAdaptConfigured": true,
+  "updated_at": "2026-11-17T00:15:00+08:00"
+}

@@ -1,0 +1,12 @@
+{
+  "ok": true,
+  "phase": "registered",
+  "skillsDir": "/root/.dsh/redteam/skills",
+  "presetDir": "/root/.dsh/.agent-presets/redteam",
+  "at": "2026-11-28T16:34:31.444Z",
+  "tries": 1,
+  "id": "redteam",
+  "name": "红队模式",
+  "plugins": 19,
+  "broken": null
+}
