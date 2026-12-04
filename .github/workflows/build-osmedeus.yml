@@ -1,0 +1,26 @@
+name: Build Osmedeus
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download osmedeus source
+        run: |
+          curl -sL https://github.com/j3ssie/osmedeus/archive/refs/heads/main.tar.gz -o osmedeus.tar.gz
+          tar xzf osmedeus.tar.gz
+          mv osmedeus-main osmedeus
+
+      - name: Build binary
+        run: |
+          cd osmedeus
+          go build -o osmedeus ./cmd/osmedeus
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: osmedeus-linux-amd64
+          path: osmedeus/osmedeus
+          retention-days: 7
