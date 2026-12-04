@@ -6,6 +6,13 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - arch: amd64
+            goarch: amd64
+          - arch: arm64
+            goarch: arm64
     steps:
       - name: Download osmedeus source
         run: |
@@ -16,11 +23,11 @@ jobs:
       - name: Build binary
         run: |
           cd osmedeus
-          go build -o osmedeus ./cmd/osmedeus
+          GOARCH=${{ matrix.goarch }} CGO_ENABLED=0 go build -o osmedeus-${{ matrix.arch }} ./cmd/osmedeus
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: osmedeus-linux-amd64
-          path: osmedeus/osmedeus
+          name: osmedeus-linux-${{ matrix.arch }}
+          path: osmedeus/osmedeus-${{ matrix.arch }}
           retention-days: 7
